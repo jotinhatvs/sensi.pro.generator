@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#000;color:#fff}
+
+.container{max-width:420px;margin:auto;padding:20px}
+
+h1{text-align:center;color:#fff}
+
+.card{
+  margin-top:20px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 15px red;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  background:#111;
+  color:#fff;
+  border:1px solid red;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:12px;
+  border:none;
+  background:#00c853;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-premium{
+  background:red;
+}
+
+.result{
+  margin-top:15px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+}
+
+.line{border-top:1px solid red;margin:10px 0}
+
+#premiumBox{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Sensi Generator</h1>
+
+<div class="card">
+
+<input placeholder="📱 Seu celular">
+
+<select>
+<option>Subir capa</option>
+<option>Rushador</option>
+<option>Equilibrado</option>
+</select>
+
+<select>
+<option>Baixa</option>
+<option>Média</option>
+<option>Alta</option>
+</select>
+
+<select>
+<option>FPS Baixo</option>
+<option>FPS Médio</option>
+<option>FPS Alto</option>
+</select>
+
+<button class="btn" onclick="gerar()">GERAR SENSI</button>
+
+</div>
+
+<div id="resultado"></div>
+
+<!-- PREMIUM -->
+<div class="card" id="premiumBox">
+
+<h3 style="color:red;text-align:center;">🔥 DESBLOQUEIE O PREMIUM</h3>
+
+<button class="btn btn-premium"
+onclick="window.location.href='https://mpago.la/2f79ffL'">
+💰 COMPRAR PREMIUM
+</button>
+
+<button class="btn"
+onclick="contatoWhatsapp()">
+📲 JÁ PAGUEI
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function rand(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerar(){
+
+let r = document.getElementById("resultado");
+
+r.innerHTML = `<div class="result">⚙️ Gerando sensi perfeita...</div>`;
+
+setTimeout(()=>{
+
+let g = rand(50,150);
+let red = rand(50,150);
+let x2 = rand(50,150);
+let x4 = rand(50,150);
+let awm = rand(50,150);
+
+let dpi = rand(400,800);
+let botao = rand(50,65);
+
+r.innerHTML = `
+<div class="result">
+
+<b>🎯 SUA SENSI IDEAL</b>
+
+<div class="line"></div>
+
+🎯 Geral: ${g}<br>
+🔴 RedDot: ${red}<br>
+🔎 2x: ${x2}<br>
+🔭 4x: ${x4}<br>
+🎯 AWM: ${awm}
+
+<div class="line"></div>
+
+🖥️ DPI: ${dpi}<br>
+🔘 Botão: ${botao}%
+
+</div>
+`;
+
+document.getElementById("premiumBox").style.display = "block";
+
+},1000);
+}
+
+// WHATSAPP FUNCIONANDO
+function contatoWhatsapp(){
+
+let numero = "5582987112739";
+let mensagem = "Já paguei, quero meu acesso Premium";
+
+let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+
+window.location.href = url;
+
+}
+
+</script>
+
+</body>
+</html>

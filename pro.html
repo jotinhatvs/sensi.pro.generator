@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#000;color:#fff}
+
+/* LOADING */
+.loading{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+}
+.loader{
+  width:80px;
+  height:80px;
+  border:5px solid #111;
+  border-top:5px solid red;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* LOGIN */
+.login{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.login-box{
+  width:90%;
+  max-width:350px;
+  padding:25px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 25px red;
+  text-align:center;
+}
+.login-box input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid red;
+  background:#111;
+  color:white;
+  margin-top:10px;
+}
+
+/* APP */
+.container{max-width:420px;margin:auto;padding:20px}
+h1{text-align:center;color:red;text-shadow:0 0 15px red}
+
+.card{
+  margin-top:20px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 20px red;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  background:#111;
+  color:#fff;
+  border:1px solid red;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:12px;
+  border:none;
+  background:#00c853;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+.result{
+  margin-top:15px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 20px red;
+}
+
+.title{color:#00ff88;font-weight:bold}
+.line{border-top:1px solid red;margin:10px 0}
+
+.bar-bg{
+  background:#111;
+  height:8px;
+  border-radius:10px;
+  margin-top:5px;
+}
+.bar-fill{
+  height:100%;
+  background:red;
+  border-radius:10px;
+  width:0%;
+  transition:1.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+let senhaCorreta = "SENSI2026";
+
+// LOADING
+document.getElementById("app").innerHTML = `
+<div class="loading">
+  <div class="loader"></div>
+  <p>Inicializando sistema...</p>
+</div>
+`;
+
+setTimeout(iniciar, 1200);
+
+// 🚀 INICIAR COM EXPIRAÇÃO
+function iniciar(){
+
+  let agora = Date.now();
+  let expira = localStorage.getItem("expira");
+
+  if(expira && agora < expira){
+    carregarApp();
+    return;
+  }
+
+  // LOGIN
+  document.getElementById("app").innerHTML = `
+  <div class="login">
+    <div class="login-box">
+      <h2 style="color:red">🔐 ACESSO PREMIUM</h2>
+      <input type="password" id="senha" placeholder="Digite a senha">
+      <button class="btn" onclick="verificar()">ENTRAR</button>
+      <p id="erro" style="color:red;margin-top:10px;"></p>
+    </div>
+  </div>
+  `;
+}
+
+// 🔐 VERIFICAR
+function verificar(){
+
+  let senha = document.getElementById("senha").value;
+
+  if(senha === senhaCorreta){
+
+    let tempo = Date.now() + (1000 * 60 * 60 * 24); // 24h
+
+    localStorage.setItem("expira", tempo);
+
+    document.getElementById("app").innerHTML = `
+    <div class="loading">
+      <div class="loader"></div>
+      <p>🔓 Acesso liberado...</p>
+    </div>
+    `;
+
+    setTimeout(carregarApp, 1000);
+
+  } else {
+    document.getElementById("erro").innerText = "Senha incorreta";
+  }
+}
+
+// 🎯 APP
+function carregarApp(){
+
+document.getElementById("app").innerHTML = `
+<div class="container">
+
+<h1>🔥 SENSI PRO MAX</h1>
+
+<div class="card">
+
+<input placeholder="📱 Seu celular">
+
+<select>
+<option>Subir capa</option>
+<option>Rushador</option>
+<option>Equilibrado</option>
+</select>
+
+<select>
+<option>Baixa</option>
+<option>Média</option>
+<option>Alta</option>
+</select>
+
+<select>
+<option>FPS Baixo</option>
+<option>FPS Médio</option>
+<option>FPS Alto</option>
+</select>
+
+<button class="btn" onclick="gerar()">GERAR SENSI</button>
+
+</div>
+
+<div id="resultado"></div>
+
+</div>
+`;
+}
+
+// 🔢 GERAR
+function rand(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerar(){
+
+let r = document.getElementById("resultado");
+
+r.innerHTML = `<div class="result">⚙️ Calculando sensi...</div>`;
+
+setTimeout(()=>{
+
+let g = rand(50,200);
+let r1 = rand(50,200);
+let x2 = rand(50,200);
+let x4 = rand(50,200);
+let awm = rand(50,200);
+let dpi = rand(400,900);
+let btn = rand(50,65);
+
+let hs = rand(80,98);
+let pr = rand(75,95);
+let es = rand(70,90);
+
+r.innerHTML = `
+<div class="result">
+
+<div class="title">🚀 CONFIGURAÇÃO PRO</div>
+
+<div class="line"></div>
+
+🎯 Geral: ${g}<br>
+🔴 RedDot: ${r1}<br>
+🔎 2x: ${x2}<br>
+🔭 4x: ${x4}<br>
+🎯 AWM: ${awm}
+
+<div class="line"></div>
+
+🖥️ DPI: ${dpi}<br>
+🔘 Botão: ${btn}%
+
+<div class="line"></div>
+
+📊 HS: ${hs}%
+<div class="bar-bg"><div class="bar-fill" id="hs"></div></div>
+
+🎯 Precisão: ${pr}%
+<div class="bar-bg"><div class="bar-fill" id="pr"></div></div>
+
+⚖️ Estabilidade: ${es}%
+<div class="bar-bg"><div class="bar-fill" id="est"></div></div>
+
+</div>
+`;
+
+setTimeout(()=>{
+document.getElementById("hs").style.width = hs+"%";
+document.getElementById("pr").style.width = pr+"%";
+document.getElementById("est").style.width = es+"%";
+},200);
+
+},1000);
+}
+
+</script>
+
+</body>
+</html>
